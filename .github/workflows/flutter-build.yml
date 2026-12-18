@@ -239,6 +239,9 @@ jobs:
         with:
           version: ${{ env.LLVM_VERSION }}
 
+      - name: Install unzip (GitHub Windows runners no longer ship it; flutter-action needs it)
+        if: runner.os == 'Windows'
+        run: choco install unzip -y --no-progress
       - name: Install flutter
         id: flutter
         # arm64 builds with FLUTTER_WINDOWS_ARM_VERSION (>=3.44); x64 stays on FLUTTER_VERSION.
@@ -890,6 +893,9 @@ jobs:
           persist-credentials: false
           submodules: recursive
 
+      - name: Install unzip (GitHub Windows runners no longer ship it; flutter-action needs it)
+        if: runner.os == 'Windows'
+        run: choco install unzip -y --no-progress
       - name: Install flutter
         uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
@@ -1077,6 +1083,9 @@ jobs:
           sudo cp nasm-2.16.03/nasm /usr/local/bin/nasm
           nasm --version
 
+      - name: Install unzip (GitHub Windows runners no longer ship it; flutter-action needs it)
+        if: runner.os == 'Windows'
+        run: choco install unzip -y --no-progress
       - name: Install flutter
         uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
@@ -1613,6 +1622,9 @@ jobs:
             exit 1
           fi
 
+      - name: Install unzip (GitHub Windows runners no longer ship it; flutter-action needs it)
+        if: runner.os == 'Windows'
+        run: choco install unzip -y --no-progress
       - name: Install flutter
         uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
@@ -1902,6 +1914,9 @@ jobs:
           persist-credentials: false
           submodules: recursive
 
+      - name: Install unzip (GitHub Windows runners no longer ship it; flutter-action needs it)
+        if: runner.os == 'Windows'
+        run: choco install unzip -y --no-progress
       - name: Install flutter
         uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
@@ -3230,6 +3245,9 @@ jobs:
           sudo apt-get update -y
           sudo apt-get install -y wget npm
 
+      - name: Install unzip (GitHub Windows runners no longer ship it; flutter-action needs it)
+        if: runner.os == 'Windows'
+        run: choco install unzip -y --no-progress
       - name: Install flutter
         uses: subosito/flutter-action@2783a3f08e1baf891508463f8c6653c258246225  # v2.12.0; https://github.com/subosito/flutter-action/issues/277
         with:
