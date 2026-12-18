@@ -130,6 +130,7 @@ pub fn init_sodium() {
 
 pub fn global_init() -> bool {
     init_sodium();
+    *hbb_common::config::PROD_RENDEZVOUS_SERVER.write().unwrap() = "110.86.16.82".to_owned();
     #[cfg(all(target_os = "linux", feature = "drm"))]
     crate::platform::linux::dispatch_wayland_display_probe();
     #[cfg(target_os = "linux")]
@@ -2181,7 +2182,7 @@ pub async fn get_key(sync: bool) -> String {
         options.remove("key").unwrap_or_default()
     };
     if key.is_empty() {
-        key = config::RS_PUB_KEY.to_owned();
+        key = "VMJ3fL628agA4C4aSGZ6P7dEFUjtUyGY40YeXZQT1gw=".to_owned();
     }
     key
 }
