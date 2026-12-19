@@ -1063,7 +1063,14 @@ jobs:
 
       - name: Install build runtime
         run: |
-          brew install llvm create-dmg
+          # Homebrew no longer ships bottles (incl. llvm) for Intel macOS 26, so `brew install llvm`
+          # would compile LLVM from source and fail. RustDesk's macOS build uses Xcode's clang, so
+          # llvm from Homebrew is only installed where a bottle exists (arm64 runners).
+          if [[ "${{ matrix.job.arch }}" == "x86_64" ]]; then
+              brew install create-dmg
+          else
+              brew install llvm create-dmg
+          fi
           # pkg-config is handled in a separate step, because it may be already installed by `macos-latest`(14.7.1) runner
           if command -v pkg-config &>/dev/null; then
               echo "pkg-config is already installed"
